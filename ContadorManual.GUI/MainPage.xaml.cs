@@ -1,34 +1,35 @@
 ﻿using Microsoft.Maui.Platform;
-
+using ContadorManual.GUI.Models;
 namespace ContadorManual.GUI;
 
 public partial class MainPage : ContentPage
 {
-    private int _conteo;
+    private Contador _conteo;
     public MainPage()
     {
         InitializeComponent();
-        //_conteo lleva el control de la app
-        _conteo = 0;
-        ConteoLabel.Text = _conteo.ToString(); //Sincronizamos
+        //_conteo lleva el control de la aplicación
+        _conteo = new Contador();
+        ActualizarVista(); //Sincronizamos
     }
 
-    private void Button_Clicked(object sender, EventArgs e)
+    private void OnAumentarConteo(object sender, EventArgs e)
     {
-        this._conteo++;
-        ConteoLabel.Text = _conteo.ToString(); //Sincronizamos
+        this._conteo.Conteo++;
+        ActualizarVista(); //Sincronizamos
     }
 
-    private void Button_Clicked_2(object sender, EventArgs e)
+    private void OnReiniciarConteo(object sender, EventArgs e)
     {
-        this._conteo = 0;
-        ConteoLabel.Text = _conteo.ToString(); //Sincronizamos
+        this._conteo.Conteo = 0;
+        ActualizarVista(); //Sincronizamos
     }
 
-    // private void ActualizarVista()
-    // {
-    //     ConteoLabel.Text = _conteo.ToString();
-    // }
+    //Método encargado de actualizar la interfaz de usuario
+    private void ActualizarVista()
+    {
+        ConteoLabel.Text = _conteo.Conteo.ToString();
+    }
 
 }
 
